@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <title>Walentynki 💖</title>
+  <style>
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, sans-serif;
+      background-color: #ffe6f0;
+      background-image: repeating-linear-gradient(
+        45deg,
+        transparent 0 40px,
+        rgba(255,255,255,0.3) 40px 80px
+      );
+      overflow: hidden;
+    }
+
+    /* małpki jako tło */
+    body::before {
+      content: "🐒 🐵 🙈 🙉 🙊 ";
+      font-size: 40px;
+      position: fixed;
+      inset: 0;
+      opacity: 0.2;
+      word-break: break-all;
+      pointer-events: none;
+    }
+
+    .box {
+      background: white;
+      padding: 30px 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      z-index: 1;
+    }
+
+    h1 {
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 18px;
+      padding: 12px 24px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+    }
+
+    #yes {
+      background: #ff4d88;
+      color: white;
+    }
+
+    #no {
+      background: #ccc;
+      position: absolute;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="box">
+    <h1>Czy zostaniesz moją walentynką? 💘</h1>
+    <button id="yes" onclick="alert('WIEDZIAŁEM 😍💖')">TAK</button>
+  </div>
+
+  <button id="no">NIE</button>
+
+  <script>
+    const noBtn = document.getElementById("no");
+
+    function moveButton() {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    noBtn.addEventListener("mouseover", moveButton);
+    noBtn.addEventListener("click", moveButton);
+
+    // startowa pozycja
+    moveButton();
+  </script>
+
+</body>
+</html>
